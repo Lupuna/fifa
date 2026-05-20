@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(wsl -d ubuntu -- ls -la /home/lupuna/programming/work/orders/recomedetions_service)",
-      "PowerShell(wsl -d ubuntu -- bash -c \"cd /home/lupuna/programming/work/orders/recomedetions_service && ls -la\")",
-      "PowerShell(wsl -d ubuntu -- bash -c \"cd /home/lupuna/programming/work/orders/recomedetions_service; ALICE_ID=$\\(curl -s -H 'X-API-Key: super-secret-demo-key' http://localhost:8000/users/ | python3 -c 'import json,sys; print\\([u[\\\\\"id\\\\\"] for u in json.load\\(sys.stdin\\) if u[\\\\\"email\\\\\"]==\\\\\"alice@test\\\\\"][0]\\)'\\); CHARLIE_ID=$\\(curl -s -H 'X-API-Key: super-secret-demo-key' http://localhost:8000/users/ | python3 -c 'import json,sys; print\\([u[\\\\\"id\\\\\"] for u in json.load\\(sys.stdin\\) if u[\\\\\"email\\\\\"]==\\\\\"charlie@test\\\\\"][0]\\)'\\); echo \\\\\"alice=$ALICE_ID charlie=$CHARLIE_ID\\\\\"; echo '--- alice recs ---'; curl -s -H 'X-API-Key: super-secret-demo-key' \\\\\"http://localhost:8000/recommendations/$ALICE_ID?limit=3\\\\\" | python3 -m json.tool | head -40; echo '--- charlie \\(cold start\\) recs ---'; curl -s -H 'X-API-Key: super-secret-demo-key' \\\\\"http://localhost:8000/recommendations/$CHARLIE_ID?limit=3\\\\\" | python3 -m json.tool | head -30\")"
-    ]
-  }
-}
